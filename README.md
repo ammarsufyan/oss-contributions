@@ -4,9 +4,20 @@ My pull requests to open source projects. Status as of 2026-12-28.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
+| [react/react](https://github.com/react/react) | [#38980](https://github.com/react/react/pull/38980) Resolve function declaration names in the parent scope | 2026-12-28 | Open, waiting for review |
 | [callstack/agent-device](https://github.com/callstack/agent-device) | [#6090](https://github.com/callstack/agent-device/pull/6090) Keep a shut-down simulator off on close | 2026-12-28 | Open, review changes made, waiting for re-review |
 | [wakatime/wakatime-cli](https://github.com/wakatime/wakatime-cli) | [#1678](https://github.com/wakatime/wakatime-cli/pull/1678) Skip oversized Antigravity SQLite rows | 2026-11-25 | Open, review changes made, waiting for re-review |
 | [wakatime/antigravity-wakatime](https://github.com/wakatime/antigravity-wakatime) | [#8](https://github.com/wakatime/antigravity-wakatime/pull/8) Fix Windows hook command execution | 2026-11-25 | Open, review changes made, waiting for re-review |
+
+## react/react
+
+### [#38980](https://github.com/react/react/pull/38980) Resolve function declaration names in the parent scope
+
+- **Problem:** React Compiler failed with `Expected value kind to be initialized` when a nested function declaration had a param or local with the same name as the function. Reported in [#37394](https://github.com/react/react/issues/37394).
+- **Cause:** the compiler looked up the function's name from the function's own scope, so it found the param or local instead of the function.
+- **Fix:** the TypeScript compiler looks the name up in the parent scope. The Rust port had a helper that copied the old behavior, so I removed it.
+- **Result:** all 1873 compiler fixtures pass on both the TypeScript and Rust versions, including two new ones.
+- **Credit:** this continues [#37401](https://github.com/react/react/pull/37401) by bestmaa, which found the same cause and was closed by the stale bot without a review.
 
 ## callstack/agent-device
 
