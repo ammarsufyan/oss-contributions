@@ -4,6 +4,9 @@ My pull requests to open source projects. Status as of 2026-12-28.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
+| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7335](https://github.com/gelenmedya/rustyfiles/pull/7335) Show a file's tag colours beside its name on macOS | 2026-12-28 | Open, waiting for review |
+| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7333](https://github.com/gelenmedya/rustyfiles/pull/7333) Count cloned files once in a folder's size on disk on macOS | 2026-12-28 | Open, waiting for review |
+| [wakatime/claude-code-wakatime](https://github.com/wakatime/claude-code-wakatime) | [#33](https://github.com/wakatime/claude-code-wakatime/pull/33) Check the wakatime-cli version only when a heartbeat is due | 2026-12-28 | Open, waiting for review |
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7330](https://github.com/gelenmedya/rustyfiles/pull/7330) Show system icons for Developer, Sites and Utilities on macOS | 2026-12-28 | Open, waiting for review |
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays | 2026-12-28 | Open, waiting for review |
 | [react/react](https://github.com/react/react) | [#38983](https://github.com/react/react/pull/38983) Cache component stack frames in production | 2026-12-28 | Open, waiting for review |
@@ -13,6 +16,20 @@ My pull requests to open source projects. Status as of 2026-12-28.
 | [wakatime/antigravity-wakatime](https://github.com/wakatime/antigravity-wakatime) | [#8](https://github.com/wakatime/antigravity-wakatime/pull/8) Fix Windows hook command execution | 2026-11-25 | Open, review changes made, waiting for re-review |
 
 ## gelenmedya/rustyfiles
+
+### [#7335](https://github.com/gelenmedya/rustyfiles/pull/7335) Show a file's tag colours beside its name on macOS
+
+- **Problem:** the Mac file list never showed a tag's colour. Reported in [#7148](https://github.com/gelenmedya/rustyfiles/issues/7148).
+- **Cause:** tags were read only for the Tags column, which is off by default and writes them as text. The list also did not refresh when a tag was given.
+- **Fix:** each tag is a coloured dot after the name while the Tags column is off, as on Windows, and the list refreshes after a tag changes.
+- **Result:** the app's self-test passes with three new checks. The Tags column itself is left to [#5538](https://github.com/gelenmedya/rustyfiles/pull/5538) by vicode360, which already adds colours there.
+
+### [#7333](https://github.com/gelenmedya/rustyfiles/pull/7333) Count cloned files once in a folder's size on disk on macOS
+
+- **Problem:** a folder full of APFS clones showed many times the space it takes. Reported in [#7187](https://github.com/gelenmedya/rustyfiles/issues/7187).
+- **Cause:** APFS reports the full size for every clone, and the app added them all. Hard links were added once per name too.
+- **Fix:** in the size on disk, blocks shared by clones or hard links count only the first time.
+- **Result:** four clones of one app went from 191.9 MB to 48.0 MB. The normal "Calculate size", which adds up file lengths, still shows the large number. I asked the maintainer whether to change it.
 
 ### [#7330](https://github.com/gelenmedya/rustyfiles/pull/7330) Show system icons for Developer, Sites and Utilities on macOS
 
@@ -56,6 +73,15 @@ My pull requests to open source projects. Status as of 2026-12-28.
 - **Fix:** close never boots a simulator. It terminates the app first and reads the simulator state only if that fails. A simulator that is off or shutting down counts as closed. Opening an app still boots it.
 - **Result:** on an iOS 27.3 simulator, close went from 9.0 s with the simulator running again to 1.1 s with the simulator still off.
 - **Review:** the maintainer agreed with the fix and asked that close never boot a simulator, even when its state cannot be read. I pushed that change and merged `main` on 2026-12-28. The maintainer then confirmed that nothing else needed to change and merged it the same day.
+
+## wakatime/claude-code-wakatime
+
+### [#33](https://github.com/wakatime/claude-code-wakatime/pull/33) Check the wakatime-cli version only when a heartbeat is due
+
+- **Problem:** every Claude Code hook started `wakatime-cli` to check its version, even when the 60 second throttle then skipped the heartbeat. Reported in [#32](https://github.com/wakatime/claude-code-wakatime/issues/32).
+- **Cause:** the version check ran before the throttle was read.
+- **Fix:** the check now runs only when a heartbeat is about to be sent.
+- **Result:** six hooks in a row start the version check once instead of six times. I tested with a stand-in for `wakatime-cli`.
 
 ## wakatime/wakatime-cli
 
