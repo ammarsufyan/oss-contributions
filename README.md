@@ -4,12 +4,30 @@ My pull requests to open source projects. Status as of 2026-12-28.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
+| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays | 2026-12-28 | Open, waiting for review |
+| [react/react](https://github.com/react/react) | [#38983](https://github.com/react/react/pull/38983) Cache component stack frames in production | 2026-12-28 | Open, waiting for review |
 | [react/react](https://github.com/react/react) | [#38980](https://github.com/react/react/pull/38980) Resolve function declaration names in the parent scope | 2026-12-28 | Open, waiting for review |
 | [callstack/agent-device](https://github.com/callstack/agent-device) | [#6090](https://github.com/callstack/agent-device/pull/6090) Keep a shut-down simulator off on close | 2026-12-28 | Merged on 2026-12-28 |
 | [wakatime/wakatime-cli](https://github.com/wakatime/wakatime-cli) | [#1678](https://github.com/wakatime/wakatime-cli/pull/1678) Skip oversized Antigravity SQLite rows | 2026-11-25 | Open, review changes made, waiting for re-review |
 | [wakatime/antigravity-wakatime](https://github.com/wakatime/antigravity-wakatime) | [#8](https://github.com/wakatime/antigravity-wakatime/pull/8) Fix Windows hook command execution | 2026-11-25 | Open, review changes made, waiting for re-review |
 
+## pingdotgg/t3code
+
+### [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays
+
+- **Problem:** on a Retina Mac, a SnapShot was saved at half the width and height that macOS captured, so small text was hard to read. Reported in [#67724](https://github.com/pingdotgg/t3code/issues/67724).
+- **Cause:** the capture code always divided the image by the display's scale factor.
+- **Fix:** I removed that step. The existing 2560x1600 limit still applies.
+- **Result:** a 1147 pt wide test window is saved 2294 px wide instead of 1147 px. I tested with an image of the window itself, not with the real `screencapture` call.
+
 ## react/react
+
+### [#38983](https://github.com/react/react/pull/38983) Cache component stack frames in production
+
+- **Problem:** reading `componentStack` for many errors was much slower in production than in development. Reported in [#38981](https://github.com/react/react/issues/38981).
+- **Cause:** React calls a component to find its stack frame. Development kept the result for each component, but production worked it out again for every stack.
+- **Fix:** production now uses the same cache.
+- **Result:** 20 aborted prerenders with 800 errors went from 683 ms to 14 ms, with the same stack text. A new test fails without the fix.
 
 ### [#38980](https://github.com/react/react/pull/38980) Resolve function declaration names in the parent scope
 
