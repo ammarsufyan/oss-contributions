@@ -5,7 +5,7 @@ My pull requests to open source projects. Status as of 2026-12-28.
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
 | [react/react](https://github.com/react/react) | [#38980](https://github.com/react/react/pull/38980) Resolve function declaration names in the parent scope | 2026-12-28 | Open, waiting for review |
-| [callstack/agent-device](https://github.com/callstack/agent-device) | [#6090](https://github.com/callstack/agent-device/pull/6090) Keep a shut-down simulator off on close | 2026-12-28 | Open, review changes made, waiting for re-review |
+| [callstack/agent-device](https://github.com/callstack/agent-device) | [#6090](https://github.com/callstack/agent-device/pull/6090) Keep a shut-down simulator off on close | 2026-12-28 | Open, maintainer asked for no more changes, waiting for CI |
 | [wakatime/wakatime-cli](https://github.com/wakatime/wakatime-cli) | [#1678](https://github.com/wakatime/wakatime-cli/pull/1678) Skip oversized Antigravity SQLite rows | 2026-11-25 | Open, review changes made, waiting for re-review |
 | [wakatime/antigravity-wakatime](https://github.com/wakatime/antigravity-wakatime) | [#8](https://github.com/wakatime/antigravity-wakatime/pull/8) Fix Windows hook command execution | 2026-11-25 | Open, review changes made, waiting for re-review |
 
@@ -27,7 +27,7 @@ My pull requests to open source projects. Status as of 2026-12-28.
 - **Cause:** `closeIosApp` made sure the simulator was booted before it terminated the app.
 - **Fix:** close never boots a simulator. It terminates the app first and reads the simulator state only if that fails. A simulator that is off or shutting down counts as closed. Opening an app still boots it.
 - **Result:** on an iOS 27.3 simulator, close went from 9.0 s with the simulator running again to 1.1 s with the simulator still off.
-- **Review:** the maintainer agreed with the fix and asked that close never boot a simulator, even when its state cannot be read. I pushed that change and merged `main` on 2026-12-28.
+- **Review:** the maintainer agreed with the fix and asked that close never boot a simulator, even when its state cannot be read. I pushed that change and merged `main` on 2026-12-28. The maintainer then confirmed that nothing else needs to change. CI still needs a maintainer's approval to run.
 
 ## wakatime/wakatime-cli
 
