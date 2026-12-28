@@ -4,12 +4,22 @@ My pull requests to open source projects. Status as of 2026-12-28.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
+| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7330](https://github.com/gelenmedya/rustyfiles/pull/7330) Show system icons for Developer, Sites and Utilities on macOS | 2026-12-28 | Open, waiting for review |
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays | 2026-12-28 | Open, waiting for review |
 | [react/react](https://github.com/react/react) | [#38983](https://github.com/react/react/pull/38983) Cache component stack frames in production | 2026-12-28 | Open, waiting for review |
 | [react/react](https://github.com/react/react) | [#38980](https://github.com/react/react/pull/38980) Resolve function declaration names in the parent scope | 2026-12-28 | Open, waiting for review |
 | [callstack/agent-device](https://github.com/callstack/agent-device) | [#6090](https://github.com/callstack/agent-device/pull/6090) Keep a shut-down simulator off on close | 2026-12-28 | Merged on 2026-12-28 |
 | [wakatime/wakatime-cli](https://github.com/wakatime/wakatime-cli) | [#1678](https://github.com/wakatime/wakatime-cli/pull/1678) Skip oversized Antigravity SQLite rows | 2026-11-25 | Open, review changes made, waiting for re-review |
 | [wakatime/antigravity-wakatime](https://github.com/wakatime/antigravity-wakatime) | [#8](https://github.com/wakatime/antigravity-wakatime/pull/8) Fix Windows hook command execution | 2026-11-25 | Open, review changes made, waiting for re-review |
+
+## gelenmedya/rustyfiles
+
+### [#7330](https://github.com/gelenmedya/rustyfiles/pull/7330) Show system icons for Developer, Sites and Utilities on macOS
+
+- **Problem:** `~/Developer` had a plain folder icon in the file list and the sidebar, although macOS gives it a hammer icon. Reported in [#7164](https://github.com/gelenmedya/rustyfiles/issues/7164).
+- **Cause:** the app keeps a list of the folders that macOS gives an icon of their own. `~/Developer`, `~/Sites`, `/Applications/Utilities` and `/System/Library` were missing from it.
+- **Fix:** I added the four folders to the list, and a hammer for a pinned `~/Developer` in the sidebar.
+- **Result:** all four show their system icon on macOS 27.3.1. The app's self-test passes, and its new check fails without the fix.
 
 ## pingdotgg/t3code
 
