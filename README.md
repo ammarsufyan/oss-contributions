@@ -1,13 +1,13 @@
 # oss-contributions
 
-My pull requests to open source projects. Status as of 2026-12-28.
+My pull requests to open source projects. Status as of 2026-12-29.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
-| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7335](https://github.com/gelenmedya/rustyfiles/pull/7335) Show a file's tag colours beside its name on macOS | 2026-12-28 | Open, waiting for review |
+| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7335](https://github.com/gelenmedya/rustyfiles/pull/7335) Show a file's tag colours beside its name on macOS | 2026-12-28 | Merged on 2026-12-29 |
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7333](https://github.com/gelenmedya/rustyfiles/pull/7333) Count cloned files once in a folder's size on disk on macOS | 2026-12-28 | Open, waiting for review |
 | [wakatime/claude-code-wakatime](https://github.com/wakatime/claude-code-wakatime) | [#33](https://github.com/wakatime/claude-code-wakatime/pull/33) Check the wakatime-cli version only when a heartbeat is due | 2026-12-28 | Open, waiting for review |
-| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7330](https://github.com/gelenmedya/rustyfiles/pull/7330) Show system icons for Developer, Sites and Utilities on macOS | 2026-12-28 | Open, waiting for review |
+| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7330](https://github.com/gelenmedya/rustyfiles/pull/7330) Show system icons for Developer, Sites and Utilities on macOS | 2026-12-28 | Merged on 2026-12-29 |
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays | 2026-12-28 | Open, waiting for review |
 | [react/react](https://github.com/react/react) | [#38983](https://github.com/react/react/pull/38983) Cache component stack frames in production | 2026-12-28 | Open, waiting for review |
 | [react/react](https://github.com/react/react) | [#38980](https://github.com/react/react/pull/38980) Resolve function declaration names in the parent scope | 2026-12-28 | Open, waiting for review |
