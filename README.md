@@ -11,7 +11,7 @@ My pull requests to open source projects. Status as of 2026-12-29.
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7333](https://github.com/gelenmedya/rustyfiles/pull/7333) Count cloned files once in a folder's size on disk on macOS | 2026-12-28 | Open, waiting for review |
 | [wakatime/claude-code-wakatime](https://github.com/wakatime/claude-code-wakatime) | [#33](https://github.com/wakatime/claude-code-wakatime/pull/33) Check the wakatime-cli version only when a heartbeat is due | 2026-12-28 | Open, waiting for review |
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7330](https://github.com/gelenmedya/rustyfiles/pull/7330) Show system icons for Developer, Sites and Utilities on macOS | 2026-12-28 | Merged on 2026-12-29 |
-| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays | 2026-12-28 | Open, waiting for review |
+| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays | 2026-12-28 | Open, a maintainer is continuing it |
 | [react/react](https://github.com/react/react) | [#38983](https://github.com/react/react/pull/38983) Cache component stack frames in production | 2026-12-28 | Open, waiting for review |
 | [react/react](https://github.com/react/react) | [#38980](https://github.com/react/react/pull/38980) Resolve function declaration names in the parent scope | 2026-12-28 | Open, waiting for review |
 | [callstack/agent-device](https://github.com/callstack/agent-device) | [#6090](https://github.com/callstack/agent-device/pull/6090) Keep a shut-down simulator off on close | 2026-12-28 | Merged on 2026-12-28 |
@@ -71,7 +71,8 @@ My pull requests to open source projects. Status as of 2026-12-29.
 - **Problem:** on a Retina Mac, a SnapShot was saved at half the width and height that macOS captured, so small text was hard to read. Reported in [#67724](https://github.com/pingdotgg/t3code/issues/67724).
 - **Cause:** the capture code always divided the image by the display's scale factor.
 - **Fix:** I removed that step. The existing 2560x1600 limit still applies.
-- **Result:** a 1147 pt wide test window is saved 2294 px wide instead of 1147 px. I tested with an image of the window itself, not with the real `screencapture` call.
+- **Result:** with my version, a 1147 pt wide test window was saved 2294 px wide instead of 1147 px. I tested with an image of the window itself, not with the real `screencapture` call.
+- **Review:** the maintainer juliusmarminge took the PR over on 2026-12-28 and added a size budget, because full-size captures could be too big for the storage that drafts use. Large captures now keep only part of the extra detail, and never less than the old size.
 
 ## react/react
 
