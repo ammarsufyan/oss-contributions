@@ -1,6 +1,6 @@
 # oss-contributions
 
-My pull requests to open source projects. Status as of 2026-12-29.
+My pull requests to open source projects. Status as of 2026-12-30.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
@@ -8,7 +8,7 @@ My pull requests to open source projects. Status as of 2026-12-29.
 | [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) | [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544) Treat menu bar apps as running in the Command Bar | 2026-12-29 | Open, waiting for review |
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7574](https://github.com/gelenmedya/rustyfiles/pull/7574) Keep typing smooth in the macOS Settings search | 2026-12-29 | Merged on 2026-12-29 |
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7335](https://github.com/gelenmedya/rustyfiles/pull/7335) Show a file's tag colours beside its name on macOS | 2026-12-28 | Merged on 2026-12-29 |
-| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7333](https://github.com/gelenmedya/rustyfiles/pull/7333) Count cloned files once in a folder's size on disk on macOS | 2026-12-28 | Open, waiting for review |
+| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7333](https://github.com/gelenmedya/rustyfiles/pull/7333) Count cloned files once in a folder's size on disk on macOS | 2026-12-28 | Merged on 2026-12-29 |
 | [wakatime/claude-code-wakatime](https://github.com/wakatime/claude-code-wakatime) | [#33](https://github.com/wakatime/claude-code-wakatime/pull/33) Check the wakatime-cli version only when a heartbeat is due | 2026-12-28 | Open, waiting for review |
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7330](https://github.com/gelenmedya/rustyfiles/pull/7330) Show system icons for Developer, Sites and Utilities on macOS | 2026-12-28 | Merged on 2026-12-29 |
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays | 2026-12-28 | Open, a maintainer is continuing it |
@@ -39,7 +39,7 @@ My pull requests to open source projects. Status as of 2026-12-29.
 - **Problem:** a folder full of APFS clones showed many times the space it takes. Reported in [#7187](https://github.com/gelenmedya/rustyfiles/issues/7187).
 - **Cause:** APFS reports the full size for every clone, and the app added them all. Hard links were added once per name too.
 - **Fix:** in the size on disk, blocks shared by clones or hard links count only the first time.
-- **Result:** four clones of one app went from 191.9 MB to 48.0 MB. The normal "Calculate size", which adds up file lengths, still shows the large number. I asked the maintainer whether to change it.
+- **Result:** four clones of one app went from 191.9 MB to 48.0 MB. The normal "Calculate size", which adds up file lengths, still shows the large number. I asked the maintainer whether to change it, and the issue is still open. The fix is in the 1.3.6-beta.1 pre-release.
 
 ### [#7330](https://github.com/gelenmedya/rustyfiles/pull/7330) Show system icons for Developer, Sites and Utilities on macOS
 
