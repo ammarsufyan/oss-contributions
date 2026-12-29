@@ -4,9 +4,9 @@ My pull requests to open source projects. Status as of 2026-12-29.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
-| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open | 2026-12-29 | Open, waiting for review |
+| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open | 2026-12-29 | Open, a maintainer is continuing it |
 | [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) | [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544) Treat menu bar apps as running in the Command Bar | 2026-12-29 | Open, waiting for review |
-| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7574](https://github.com/gelenmedya/rustyfiles/pull/7574) Keep typing smooth in the macOS Settings search | 2026-12-29 | Open, waiting for review |
+| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7574](https://github.com/gelenmedya/rustyfiles/pull/7574) Keep typing smooth in the macOS Settings search | 2026-12-29 | Merged on 2026-12-29 |
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7335](https://github.com/gelenmedya/rustyfiles/pull/7335) Show a file's tag colours beside its name on macOS | 2026-12-28 | Merged on 2026-12-29 |
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7333](https://github.com/gelenmedya/rustyfiles/pull/7333) Count cloned files once in a folder's size on disk on macOS | 2026-12-28 | Open, waiting for review |
 | [wakatime/claude-code-wakatime](https://github.com/wakatime/claude-code-wakatime) | [#33](https://github.com/wakatime/claude-code-wakatime/pull/33) Check the wakatime-cli version only when a heartbeat is due | 2026-12-28 | Open, waiting for review |
