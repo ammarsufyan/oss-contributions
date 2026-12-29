@@ -4,6 +4,9 @@ My pull requests to open source projects. Status as of 2026-12-29.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
+| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open | 2026-12-29 | Open, waiting for review |
+| [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) | [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544) Treat menu bar apps as running in the Command Bar | 2026-12-29 | Open, waiting for review |
+| [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7574](https://github.com/gelenmedya/rustyfiles/pull/7574) Keep typing smooth in the macOS Settings search | 2026-12-29 | Open, waiting for review |
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7335](https://github.com/gelenmedya/rustyfiles/pull/7335) Show a file's tag colours beside its name on macOS | 2026-12-28 | Merged on 2026-12-29 |
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7333](https://github.com/gelenmedya/rustyfiles/pull/7333) Count cloned files once in a folder's size on disk on macOS | 2026-12-28 | Open, waiting for review |
 | [wakatime/claude-code-wakatime](https://github.com/wakatime/claude-code-wakatime) | [#33](https://github.com/wakatime/claude-code-wakatime/pull/33) Check the wakatime-cli version only when a heartbeat is due | 2026-12-28 | Open, waiting for review |
@@ -16,6 +19,13 @@ My pull requests to open source projects. Status as of 2026-12-29.
 | [wakatime/antigravity-wakatime](https://github.com/wakatime/antigravity-wakatime) | [#8](https://github.com/wakatime/antigravity-wakatime/pull/8) Fix Windows hook command execution | 2026-11-25 | Open, review changes made, waiting for re-review |
 
 ## gelenmedya/rustyfiles
+
+### [#7574](https://github.com/gelenmedya/rustyfiles/pull/7574) Keep typing smooth in the macOS Settings search
+
+- **Problem:** typing in the Mac app's Settings search lagged. Reported in [#7539](https://github.com/gelenmedya/rustyfiles/issues/7539).
+- **Cause:** each letter collected the rows of every page again, which took about 70 ms. Most of that went to asking macOS seven times whether the app opens at login.
+- **Fix:** the rows are kept while a search is typed and dropped when a setting changes. The results wait for a 0.15 second pause in the typing.
+- **Result:** from the second letter on, rebuilding the results went from 70–86 ms to under 6 ms. The app's self-test passes, and its new check fails without the fix. I have not typed in the running app by hand.
 
 ### [#7335](https://github.com/gelenmedya/rustyfiles/pull/7335) Show a file's tag colours beside its name on macOS
 
@@ -38,7 +48,23 @@ My pull requests to open source projects. Status as of 2026-12-29.
 - **Fix:** I added the four folders to the list, and a hammer for a pinned `~/Developer` in the sidebar.
 - **Result:** all four show their system icon on macOS 27.3.1. The app's self-test passes, and its new check fails without the fix.
 
+## vorssaint/vorssaint-utils
+
+### [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544) Treat menu bar apps as running in the Command Bar
+
+- **Problem:** the Command Bar showed an open menu bar app as not running and did not offer Quit, Restart or Force Quit for it. Reported in [#5541](https://github.com/vorssaint/vorssaint-utils/issues/5541).
+- **Cause:** it only looked for apps that have a Dock icon.
+- **Fix:** the lookup includes menu bar apps too. They get no separate "Quit" row, because background helpers would fill the list.
+- **Result:** the Command Bar tests pass, and the new one fails without the fix. I have not tried it on a real menu bar app.
+
 ## pingdotgg/t3code
+
+### [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open
+
+- **Problem:** the floating "Drag T3 Code into the list above" helper covered the buttons of System Settings dialogs. Reported in [#68177](https://github.com/pingdotgg/t3code/issues/68177).
+- **Cause:** the script that tracks System Settings took the first large window it found, which could be the dialog itself, and could not tell that a dialog was open.
+- **Fix:** the script follows the main window and reports when a dialog is in front of it. The helper hides until the dialog closes.
+- **Result:** with a test app, the new script reported two sheets, an alert and a popover correctly. I have not seen the helper itself hide during a real permission setup, and the PR still needs screenshots.
 
 ### [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays
 
