@@ -6,14 +6,14 @@ My pull requests to open source projects. Status as of 2026-12-30.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
-| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open | 2026-12-29 | Open, tested with the real macOS dialog, waiting for review |
-| [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) | [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544) Treat menu bar apps as running in the Command Bar | 2026-12-29 | Open, waiting for review |
-| [wakatime/claude-code-wakatime](https://github.com/wakatime/claude-code-wakatime) | [#33](https://github.com/wakatime/claude-code-wakatime/pull/33) Check the wakatime-cli version only when a heartbeat is due | 2026-12-28 | Open, waiting for review |
-| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays | 2026-12-28 | Open, a maintainer is continuing it |
-| [react/react](https://github.com/react/react) | [#38983](https://github.com/react/react/pull/38983) Cache component stack frames in production | 2026-12-28 | Open, waiting for review |
-| [react/react](https://github.com/react/react) | [#38980](https://github.com/react/react/pull/38980) Resolve function declaration names in the parent scope | 2026-12-28 | Open, waiting for review |
-| [wakatime/wakatime-cli](https://github.com/wakatime/wakatime-cli) | [#1678](https://github.com/wakatime/wakatime-cli/pull/1678) Skip oversized Antigravity SQLite rows | 2026-11-25 | Open, review changes made, waiting for re-review |
-| [wakatime/antigravity-wakatime](https://github.com/wakatime/antigravity-wakatime) | [#8](https://github.com/wakatime/antigravity-wakatime/pull/8) Fix Windows hook command execution | 2026-11-25 | Open, review changes made, waiting for re-review |
+| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open | 2026-12-29 | Tested with the real macOS dialog, waiting for review |
+| [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) | [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544) Treat menu bar apps as running in the Command Bar | 2026-12-29 | Waiting for review |
+| [wakatime/claude-code-wakatime](https://github.com/wakatime/claude-code-wakatime) | [#33](https://github.com/wakatime/claude-code-wakatime/pull/33) Check the wakatime-cli version only when a heartbeat is due | 2026-12-28 | Waiting for review |
+| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays | 2026-12-28 | A maintainer is continuing it |
+| [react/react](https://github.com/react/react) | [#38983](https://github.com/react/react/pull/38983) Cache component stack frames in production | 2026-12-28 | Waiting for review |
+| [react/react](https://github.com/react/react) | [#38980](https://github.com/react/react/pull/38980) Resolve function declaration names in the parent scope | 2026-12-28 | Waiting for review |
+| [wakatime/wakatime-cli](https://github.com/wakatime/wakatime-cli) | [#1678](https://github.com/wakatime/wakatime-cli/pull/1678) Skip oversized Antigravity SQLite rows | 2026-11-25 | Review changes made, waiting for re-review |
+| [wakatime/antigravity-wakatime](https://github.com/wakatime/antigravity-wakatime) | [#8](https://github.com/wakatime/antigravity-wakatime/pull/8) Fix Windows hook command execution | 2026-11-25 | Review changes made, waiting for re-review |
 
 ## Merged
 
