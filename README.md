@@ -64,7 +64,7 @@ My pull requests to open source projects. Status as of 2026-12-29.
 - **Problem:** the floating "Drag T3 Code into the list above" helper covered the buttons of System Settings dialogs. Reported in [#68177](https://github.com/pingdotgg/t3code/issues/68177).
 - **Cause:** the script that tracks System Settings took the first large window it found, which could be the dialog itself, and could not tell that a dialog was open.
 - **Fix:** the script follows the main window and reports when a dialog is in front of it. The helper hides until the dialog closes.
-- **Result:** with a test app, the new script reported two sheets, an alert and a popover correctly. I have not seen the helper itself hide during a real permission setup, and the PR still needs screenshots.
+- **Result:** with a test app in place of System Settings, the helper hides when a dialog opens and comes back when it closes. Before, it covered the dialog's buttons. I have not tried it with a real permission setup.
 
 ### [#67863](https://github.com/pingdotgg/t3code/pull/67863) Keep full resolution in macOS SnapShots on Retina displays
 
