@@ -79,7 +79,7 @@ My pull requests to open source projects. Status as of 2026-12-30.
 - **Problem:** the Command Bar showed an open menu bar app as not running and did not offer Quit, Restart or Force Quit for it. Reported in [#5541](https://github.com/vorssaint/vorssaint-utils/issues/5541).
 - **Cause:** it only looked for apps that have a Dock icon.
 - **Fix:** the lookup includes menu bar apps too. They get no separate "Quit" row, because background helpers would fill the list.
-- **Result:** the Command Bar tests pass, and the new one fails without the fix. I have not tried it on a real menu bar app.
+- **Result:** in the running app, WakaTime now shows as running and gets the three actions, and Quit closed it. Version 3.4.7 showed neither. The Command Bar tests pass, and the new one fails without the fix. I have not run Restart or Force Quit on a real menu bar app.
 
 ## pingdotgg/t3code
 
