@@ -7,7 +7,6 @@ My pull requests to open source projects. Status as of 2026-12-30.
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
 | [react/react](https://github.com/react/react) | [#39015](https://github.com/react/react/pull/39015) Fix missing styles when an uncommitted render used the same href | 2026-12-30 | Waiting for review |
-| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#69016](https://github.com/pingdotgg/t3code/pull/69016) Keep OpenCode commands when a model reuses a call ID | 2026-12-30 | Waiting for review |
 | [made-in-common/unifont](https://github.com/made-in-common/unifont) | [#610](https://github.com/made-in-common/unifont/pull/610) Resolve Fontsource subsets missing from the API response | 2026-12-30 | Waiting for review |
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open | 2026-12-29 | Tested with the real macOS dialog, waiting for review |
 | [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) | [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544) Treat menu bar apps as running in the Command Bar | 2026-12-29 | Waiting for review |
@@ -77,13 +76,6 @@ My pull requests to open source projects. Status as of 2026-12-30.
 - **Result:** the Command Bar tests pass, and the new one fails without the fix. I have not tried it on a real menu bar app.
 
 ## pingdotgg/t3code
-
-### [#69016](https://github.com/pingdotgg/t3code/pull/69016) Keep OpenCode commands when a model reuses a call ID
-
-- **Problem:** with OpenCode, a command disappeared from its thread when another thread, or a later turn, ran a command with the same call ID. Reported in [#68991](https://github.com/pingdotgg/t3code/issues/68991).
-- **Cause:** a command was saved under the ID that the model gave it. Some models, such as Kimi K2, start counting again in every conversation, so each one's first command is `functions.bash:0`.
-- **Fix:** the saved ID now starts with the turn it belongs to. Subagents already had a prefix for their session, which now names the turn too.
-- **Result:** with two threads that use the same ID, the first one keeps both of its commands. Before, it had none left. The new test fails without the fix. I tested with a replayed OpenCode server, not with a real Kimi model.
 
 ### [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open
 
