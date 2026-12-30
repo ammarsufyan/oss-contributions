@@ -27,6 +27,12 @@ My pull requests to open source projects. Status as of 2026-12-30.
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7330](https://github.com/gelenmedya/rustyfiles/pull/7330) Show system icons for Developer, Sites and Utilities on macOS | 2026-12-28 | 2026-12-29 |
 | [callstack/agent-device](https://github.com/callstack/agent-device) | [#6090](https://github.com/callstack/agent-device/pull/6090) Keep a shut-down simulator off on close | 2026-12-28 | 2026-12-28 |
 
+## Closed
+
+| Project | Pull request | Opened | Closed | Reason |
+| --- | --- | --- | --- | --- |
+| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#69016](https://github.com/pingdotgg/t3code/pull/69016) Keep OpenCode commands when a model reuses a call ID | 2026-12-30 | 2026-12-30 | The maintainer fixed it in [#69023](https://github.com/pingdotgg/t3code/pull/69023) |
+
 ## made-in-common/unifont
 
 ### [#610](https://github.com/made-in-common/unifont/pull/610) Resolve Fontsource subsets missing from the API response
@@ -76,6 +82,14 @@ My pull requests to open source projects. Status as of 2026-12-30.
 - **Result:** the Command Bar tests pass, and the new one fails without the fix. I have not tried it on a real menu bar app.
 
 ## pingdotgg/t3code
+
+### [#69016](https://github.com/pingdotgg/t3code/pull/69016) Keep OpenCode commands when a model reuses a call ID
+
+- **Problem:** with OpenCode, a command disappeared from its thread when another thread, or a later turn, ran a command with the same call ID. Reported in [#68991](https://github.com/pingdotgg/t3code/issues/68991).
+- **Cause:** a command was saved under the ID that the model gave it. Some models, such as Kimi K2, start counting again in every conversation, so each one's first command is `functions.bash:0`.
+- **Fix:** the saved ID now starts with the turn it belongs to. Subagents already had a prefix for their session, which now names the turn too.
+- **Result:** with two threads that use the same ID, the first one keeps both of its commands. Before, it had none left. The new test fails without the fix. I tested with a replayed OpenCode server, not with a real Kimi model.
+- **Review:** the maintainer juliusmarminge fixed the same bug in [#69023](https://github.com/pingdotgg/t3code/pull/69023), tested it with a real Kimi model, and closed this PR on 2026-12-30.
 
 ### [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open
 
