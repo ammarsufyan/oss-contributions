@@ -6,6 +6,7 @@ My pull requests to open source projects. Status as of 2026-12-30.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
+| [react/react](https://github.com/react/react) | [#39015](https://github.com/react/react/pull/39015) Fix missing styles when an uncommitted render used the same href | 2026-12-30 | Waiting for review |
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#69016](https://github.com/pingdotgg/t3code/pull/69016) Keep OpenCode commands when a model reuses a call ID | 2026-12-30 | Waiting for review |
 | [made-in-common/unifont](https://github.com/made-in-common/unifont) | [#610](https://github.com/made-in-common/unifont/pull/610) Resolve Fontsource subsets missing from the API response | 2026-12-30 | Waiting for review |
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open | 2026-12-29 | Tested with the real macOS dialog, waiting for review |
@@ -101,6 +102,13 @@ My pull requests to open source projects. Status as of 2026-12-30.
 - **Review:** the maintainer juliusmarminge took the PR over on 2026-12-28 and added a size budget, because full-size captures could be too big for the storage that drafts use. Large captures now keep only part of the extra detail, and never less than the old size.
 
 ## react/react
+
+### [#39015](https://github.com/react/react/pull/39015) Fix missing styles when an uncommitted render used the same href
+
+- **Problem:** if a render with a `<style>` was abandoned before it reached the page, a later `<link>` stylesheet with the same `href` was never loaded. The other way around, the new content never showed up. Reported in [#39007](https://github.com/react/react/issues/39007).
+- **Cause:** both kinds share one list, keyed by `href`. The abandoned render left its entry there, and the other kind used it.
+- **Fix:** an entry that never reached the page is no longer used for the other kind. If one render has both, only the first one inserted is kept.
+- **Result:** both orders now insert the right element. Two new tests for this fail without the fix, and a third checks that only one of the two is inserted. I tested in jsdom, not in a real browser.
 
 ### [#38983](https://github.com/react/react/pull/38983) Cache component stack frames in production
 
