@@ -6,6 +6,7 @@ My pull requests to open source projects. Status as of 2026-12-30.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
+| [made-in-common/unifont](https://github.com/made-in-common/unifont) | [#610](https://github.com/made-in-common/unifont/pull/610) Resolve Fontsource subsets missing from the API response | 2026-12-30 | Waiting for review |
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open | 2026-12-29 | Tested with the real macOS dialog, waiting for review |
 | [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) | [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544) Treat menu bar apps as running in the Command Bar | 2026-12-29 | Waiting for review |
 | [wakatime/claude-code-wakatime](https://github.com/wakatime/claude-code-wakatime) | [#33](https://github.com/wakatime/claude-code-wakatime/pull/33) Check the wakatime-cli version only when a heartbeat is due | 2026-12-28 | Waiting for review |
@@ -24,6 +25,15 @@ My pull requests to open source projects. Status as of 2026-12-30.
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7333](https://github.com/gelenmedya/rustyfiles/pull/7333) Count cloned files once in a folder's size on disk on macOS | 2026-12-28 | 2026-12-29 |
 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | [#7330](https://github.com/gelenmedya/rustyfiles/pull/7330) Show system icons for Developer, Sites and Utilities on macOS | 2026-12-28 | 2026-12-29 |
 | [callstack/agent-device](https://github.com/callstack/agent-device) | [#6090](https://github.com/callstack/agent-device/pull/6090) Keep a shut-down simulator off on close | 2026-12-28 | 2026-12-28 |
+
+## made-in-common/unifont
+
+### [#610](https://github.com/made-in-common/unifont/pull/610) Resolve Fontsource subsets missing from the API response
+
+- **Problem:** some Fontsource fonts, such as STIX Two Math, failed to load with `Cannot read properties of undefined (reading 'url')`. Reported in [withastro/astro#19203](https://github.com/withastro/astro/issues/19203), because Astro uses this library.
+- **Cause:** the Fontsource API can list a subset without giving any files for it, and the code assumed the files were always there.
+- **Fix:** when a file is missing, the code uses the woff2 file from the font's npm package version.
+- **Result:** STIX Two Math, Elastre, Material Icons and Bravura now resolve to files that exist. Two new tests fail without the fix. I have not tried it inside an Astro project.
 
 ## gelenmedya/rustyfiles
 
