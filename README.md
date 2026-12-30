@@ -80,7 +80,7 @@ My pull requests to open source projects. Status as of 2026-12-30.
 - **Problem:** Restart in Kill Process closed a menu bar app and never opened it again. I found it while testing [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544).
 - **Cause:** it waited for a "this app has quit" notification that macOS does not send for menu bar apps.
 - **Fix:** it now watches the app itself, which works for every kind of app.
-- **Result:** in the running app, WakaTime closed and opened again. A new test fails without the fix. I have not tried Restart from a process row in the Command Bar.
+- **Result:** in the running app, WakaTime closed and opened again, both from the Kill Process page and from its process row in the Command Bar. A new test fails without the fix.
 
 ### [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544) Treat menu bar apps as running in the Command Bar
 
