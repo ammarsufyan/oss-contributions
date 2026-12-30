@@ -6,6 +6,7 @@ My pull requests to open source projects. Status as of 2026-12-30.
 
 | Project | Pull request | Opened | Status |
 | --- | --- | --- | --- |
+| [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) | [#5587](https://github.com/vorssaint/vorssaint-utils/pull/5587) Reopen menu bar apps after a restart in Kill Process | 2026-12-30 | Waiting for review |
 | [react/react](https://github.com/react/react) | [#39015](https://github.com/react/react/pull/39015) Fix missing styles when an uncommitted render used the same href | 2026-12-30 | Waiting for review |
 | [made-in-common/unifont](https://github.com/made-in-common/unifont) | [#610](https://github.com/made-in-common/unifont/pull/610) Resolve Fontsource subsets missing from the API response | 2026-12-30 | Waiting for review |
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#68301](https://github.com/pingdotgg/t3code/pull/68301) Hide the macOS permission helper while a Settings dialog is open | 2026-12-29 | Tested with the real macOS dialog, waiting for review |
@@ -73,6 +74,13 @@ My pull requests to open source projects. Status as of 2026-12-30.
 - **Result:** all four show their system icon on macOS 27.3.1. The app's self-test passes, and its new check fails without the fix.
 
 ## vorssaint/vorssaint-utils
+
+### [#5587](https://github.com/vorssaint/vorssaint-utils/pull/5587) Reopen menu bar apps after a restart in Kill Process
+
+- **Problem:** Restart in Kill Process closed a menu bar app and never opened it again. I found it while testing [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544).
+- **Cause:** it waited for a "this app has quit" notification that macOS does not send for menu bar apps.
+- **Fix:** it now watches the app itself, which works for every kind of app.
+- **Result:** in the running app, WakaTime closed and opened again. A new test fails without the fix. I have not tried Restart from a process row in the Command Bar.
 
 ### [#5544](https://github.com/vorssaint/vorssaint-utils/pull/5544) Treat menu bar apps as running in the Command Bar
 
